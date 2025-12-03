@@ -1,0 +1,17 @@
+Style/Documentation:
+  Enabled: False
+Metrics/ParameterLists:
+  MaxOptionalParameters: 7
+  Max: 7
+Metrics/MethodLength:
+  Max: 20
+Metrics/CyclomaticComplexity:
+  Max: 10
+Metrics/PerceivedComplexity:
+  Max: 10
+Metrics/AbcSize:
+  Enabled: False
+AllCops:
+  SuggestExtensions: false
+Style/ClassAndModuleChildren:
+  Enabled: False
