@@ -65,16 +65,24 @@ class SimpleCircuitBreaker::CircuitBreaker
 
   def evaluate_state
     if check_state == :half_open
-      set_state(state: :open)
-      @last_timeout = Time.now
+      set_state(state: :open, update_timeout: true)
       return
     end
+    @registry_mutex.lock
+    if check_state == :open
+      @registry_mutex.unlock
+      return
+    end
+
     success_count, len = filter_registry
     should_open = success_count.to_f / len < 1 - @failures_pct && len - success_count > @failures_before_open
-    return unless should_open
+    unless should_open
+      @registry_mutex.unlock
+      return
+    end
 
-    set_state(state: :open)
-    @last_timeout = Time.now
+    set_state(state: :open, update_timeout: true)
+    @registry_mutex.unlock
   end
 
   def check_state
@@ -84,19 +92,18 @@ class SimpleCircuitBreaker::CircuitBreaker
     response
   end
 
-  def set_state(state: :closed)
+  def set_state(state: :closed, update_timeout: false)
     @state_mutex.lock
     @state = state
+    @last_timeout = Time.now if update_timeout
     @state_mutex.unlock
   end
 
   def filter_registry
     now = Time.now
-    @registry_mutex.lock
     @registry.filter! { |r| now - r[:tstamp] < @window }
     success_count = @registry.filter { |r| r[:success] }.length
     len = @registry.length
-    @registry_mutex.unlock
     [success_count, len]
   end
 end
