@@ -1,22 +1,22 @@
 # frozen_string_literal: true
 
-require_relative 'lib/simple_circuit_breaker/version'
+require_relative 'lib/minimalist_circuit_breaker/version'
 
 Gem::Specification.new do |spec|
-  spec.name = 'simple_circuit_breaker'
-  spec.version = SimpleCircuitBreaker::VERSION
+  spec.name = 'minimalist_circuit_breaker'
+  spec.version = MinimalistCircuitBreaker::VERSION
   spec.authors = ['Aria Diniz']
   spec.email = ['aria.diniz.dev@gmail.com']
 
-  spec.summary = 'A Simple Circuit Breaker for Ruby'
-  spec.description = 'This gem is a very simple circuit breaker for Ruby, designed just as a test side project.'
-  spec.homepage = 'https://github.com/ariasdiniz/simple_circuit_breaker'
+  spec.summary = 'A Minimalist Circuit Breaker for Ruby'
+  spec.description = 'This gem is a very minimalist circuit breaker for Ruby, designed just as a test side project.'
+  spec.homepage = 'https://github.com/ariasdiniz/minimalist_circuit_breaker'
   spec.license = 'MIT'
   spec.required_ruby_version = '>= 3.2.0'
 
   spec.metadata['homepage_uri'] = spec.homepage
-  spec.metadata['source_code_uri'] = 'https://github.com/ariasdiniz/simple_circuit_breaker'
-  spec.metadata['changelog_uri'] = 'https://github.com/ariasdiniz/simple_circuit_breaker'
+  spec.metadata['source_code_uri'] = 'https://github.com/ariasdiniz/minimalist_circuit_breaker'
+  spec.metadata['changelog_uri'] = 'https://github.com/ariasdiniz/minimalist_circuit_breaker'
 
   # Specify which files should be added to the gem when it is released.
   # The `git ls-files -z` loads the files in the RubyGem that have been added into git.

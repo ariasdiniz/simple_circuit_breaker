@@ -2,7 +2,7 @@
 
 require_relative 'circuit_errors'
 
-module SimpleCircuitBreaker; end
+module MinimalistCircuitBreaker; end
 
 # A thread-safe implementation of the Circuit Breaker pattern.
 #
@@ -18,7 +18,7 @@ module SimpleCircuitBreaker; end
 #   * If it fails, the circuit returns to **:open**.
 #
 # @example Basic Usage
-#   cb = SimpleCircuitBreaker::CircuitBreaker.new(
+#   cb = MinimalistCircuitBreaker::CircuitBreaker.new(
 #     min_failures_before_open: 5,
 #     failures_pct: 0.5,
 #     timeout: 60
@@ -28,7 +28,7 @@ module SimpleCircuitBreaker; end
 #     Net::HTTP.get(URI('http://example.com'))
 #   end
 #
-class SimpleCircuitBreaker::CircuitBreaker
+class MinimalistCircuitBreaker::CircuitBreaker
   # @return [Symbol] The current state of the circuit breaker (:closed, :open, or :half_open).
   attr_reader :state
 
@@ -68,9 +68,9 @@ class SimpleCircuitBreaker::CircuitBreaker
     @state_mutex = Mutex.new
     @timeout = timeout
     @last_timeout = nil
-    @half_open_error = customize[:half_open_error] || SimpleCircuitBreaker::HalfOpenCircuitError
+    @half_open_error = customize[:half_open_error] || MinimalistCircuitBreaker::HalfOpenCircuitError
     @half_open_message = customize[:half_open_message] || 'Circuit is half open and handling another request'
-    @open_error = customize[:open_error] || SimpleCircuitBreaker::OpenCircuitError
+    @open_error = customize[:open_error] || MinimalistCircuitBreaker::OpenCircuitError
     @open_message = customize[:open_message] || 'Circuit is open'
     @window_size = customize[:window_size] || 50
   end
@@ -90,8 +90,8 @@ class SimpleCircuitBreaker::CircuitBreaker
   #
   # @return [Array<Integer, Object>] The result returned by the block.
   #
-  # @raise [SimpleCircuitBreaker::OpenCircuitError] If the circuit is currently open.
-  # @raise [SimpleCircuitBreaker::HalfOpenCircuitError] If the circuit is half-open and handling another request.
+  # @raise [MinimalistCircuitBreaker::OpenCircuitError] If the circuit is currently open.
+  # @raise [MinimalistCircuitBreaker::HalfOpenCircuitError] If the circuit is half-open and handling another request.
   # @raise [StandardError] Re-raises any exception that occurs during the block execution.
   def call(*args)
     return nil unless block_given?

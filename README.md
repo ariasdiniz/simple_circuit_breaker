@@ -1,21 +1,21 @@
-# SimpleCircuitBreaker
+# MinimalistCircuitBreaker
 
 A lightweight, thread-safe implementation of the Circuit Breaker pattern for Ruby.
 
-`SimpleCircuitBreaker` protects your system from cascading failures by wrapping external service calls (like HTTP requests or database queries). It monitors success/failure rates and temporarily "opens the circuit" (blocking execution) when failures exceed a configured threshold, allowing the failing service time to recover.
+`MinimalistCircuitBreaker` protects your system from cascading failures by wrapping external service calls (like HTTP requests or database queries). It monitors success/failure rates and temporarily "opens the circuit" (blocking execution) when failures exceed a configured threshold, allowing the failing service time to recover.
 
 ## Installation
 
 Install the gem and add to the application's Gemfile by executing:
 
 ```bash
-bundle add simple_circuit_breaker
+bundle add minimalist_circuit_breaker
 ```
 
 If bundler is not being used to manage dependencies, install the gem by executing:
 
 ```bash
-gem install simple_circuit_breaker
+gem install minimalist_circuit_breaker
 ```
 
 ## Usage
@@ -25,10 +25,10 @@ gem install simple_circuit_breaker
 Instantiate the circuit breaker and wrap your risky calls inside the `call` block. The block *must* return a `[status, result]` tuple, where `status` is an Integer (like an HTTP status code) or `nil`.
 
 ```ruby
-require 'simple_circuit_breaker'
+require 'minimalist_circuit_breaker'
 
 # 1. Initialize with default settings
-cb = SimpleCircuitBreaker::CircuitBreaker.new
+cb = MinimalistCircuitBreaker::CircuitBreaker.new
 
 # 2. Wrap your external calls
 begin
@@ -42,10 +42,10 @@ begin
   
   puts "Success: #{status}"
 
-rescue SimpleCircuitBreaker::OpenCircuitError
+rescue MinimalistCircuitBreaker::OpenCircuitError
   # Circuit is open; fallback logic goes here
   puts "Service unavailable (Circuit Open)"
-rescue SimpleCircuitBreaker::HalfOpenCircuitError
+rescue MinimalistCircuitBreaker::HalfOpenCircuitError
   # Circuit is testing the connection; handle gracefully
   puts "Service unavailable (Throttled)"
 end
@@ -56,7 +56,7 @@ end
 You can customize the failure thresholds, timeouts, and ignored errors when initializing the breaker.
 
 ```ruby
-cb = SimpleCircuitBreaker::CircuitBreaker.new(
+cb = MinimalistCircuitBreaker::CircuitBreaker.new(
   min_failures_before_open: 5,   # Minimum failures before checking percentage (default: 10)
   failures_pct: 0.2,             # Open if > 20% fail (default: 0.5)
   time_window: 60,               # Rolling stats window in seconds (default: 30)
@@ -71,7 +71,7 @@ cb = SimpleCircuitBreaker::CircuitBreaker.new(
 You can override the default exceptions and messages. This is useful if you want to integrate with your application's specific error handling classes.
 
 ```ruby
-cb = SimpleCircuitBreaker::CircuitBreaker.new(
+cb = MinimalistCircuitBreaker::CircuitBreaker.new(
   open_error: MyCustomError,
   open_message: "External payment gateway is down",
   half_open_error: MyCustomError,
@@ -83,7 +83,7 @@ cb = SimpleCircuitBreaker::CircuitBreaker.new(
 ### How it Works
 
 1. **Closed State:** Requests flow normally. Successes and failures are recorded in a sliding window.
-2. **Open State:** If the failure rate exceeds `failures_pct` (and `min_failures_before_open` is met), the circuit opens. All subsequent calls immediately raise `SimpleCircuitBreaker::OpenCircuitError` without executing the block.
+2. **Open State:** If the failure rate exceeds `failures_pct` (and `min_failures_before_open` is met), the circuit opens. All subsequent calls immediately raise `MinimalistCircuitBreaker::OpenCircuitError` without executing the block.
 3. **Half-Open State:** After `timeout` seconds, the circuit transitions to Half-Open. It allows **one** request to pass through:
 * **Success:** Circuit closes and resets stats.
 * **Failure:** Circuit opens again and resets the timeout timer.
@@ -103,7 +103,7 @@ To install this gem onto your local machine, run `bundle exec rake install`. To 
 
 ## Contributing
 
-Bug reports and pull requests are welcome on GitHub at https://github.com/ariasdiniz/simple_circuit_breaker. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [code of conduct](https://github.com/ariasdiniz/simple_circuit_breaker/blob/main/CODE_OF_CONDUCT.md).
+Bug reports and pull requests are welcome on GitHub at https://github.com/ariasdiniz/minimalist_circuit_breaker. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [code of conduct](https://github.com/ariasdiniz/minimalist_circuit_breaker/blob/main/CODE_OF_CONDUCT.md).
 
 ## License
 
@@ -111,4 +111,4 @@ The gem is available as open source under the terms of the [MIT License](https:/
 
 ## Code of Conduct
 
-Everyone interacting in the SimpleCircuitBreaker project's codebases, issue trackers, chat rooms and mailing lists is expected to follow the [code of conduct](https://github.com/ariasdiniz/simple_circuit_breaker/blob/main/CODE_OF_CONDUCT.md).
+Everyone interacting in the MinimalistCircuitBreaker project's codebases, issue trackers, chat rooms and mailing lists is expected to follow the [code of conduct](https://github.com/ariasdiniz/minimalist_circuit_breaker/blob/main/CODE_OF_CONDUCT.md).

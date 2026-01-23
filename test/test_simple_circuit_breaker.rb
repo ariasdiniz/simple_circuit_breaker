@@ -2,9 +2,9 @@
 
 require 'test_helper'
 
-class TestSimpleCircuitBreaker < Minitest::Test
+class TestMinimalistCircuitBreaker < Minitest::Test
   def test_that_it_has_a_version_number
-    refute_nil ::SimpleCircuitBreaker::VERSION
+    refute_nil ::MinimalistCircuitBreaker::VERSION
   end
 
   def test_it_does_something_useful

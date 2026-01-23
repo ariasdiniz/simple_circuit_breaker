@@ -2,7 +2,7 @@
 
 source 'https://rubygems.org'
 
-# Specify your gem's dependencies in simple_circuit_breaker.gemspec
+# Specify your gem's dependencies in minimalist_circuit_breaker.gemspec
 gemspec
 
 gem 'irb'
