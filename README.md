@@ -26,6 +26,7 @@ Instantiate the circuit breaker and wrap your risky calls inside the `call` bloc
 
 ```ruby
 require 'minimalist_circuit_breaker'
+require 'net/http'
 
 # 1. Initialize with default settings
 cb = MinimalistCircuitBreaker::CircuitBreaker.new
@@ -34,7 +35,7 @@ cb = MinimalistCircuitBreaker::CircuitBreaker.new
 begin
   status, body = cb.call do
     # Perform your external request here
-    response = Net::HTTP.get_response(URI('[http://example.com](http://example.com)'))
+    response = Net::HTTP.get_response(URI('http://localhost:8080'))
     
     # Return [Integer Status, Object Result]
     [response.code.to_i, response.body] 
