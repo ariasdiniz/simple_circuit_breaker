@@ -67,7 +67,7 @@ class MinimalistCircuitBreaker::CircuitBreaker
     @registry = []
     @state_mutex = Mutex.new
     @timeout = timeout
-    @last_timeout = nil
+    @last_timeout = Time.now
     @half_open_error = customize[:half_open_error] || MinimalistCircuitBreaker::HalfOpenCircuitError
     @half_open_message = customize[:half_open_message] || 'Circuit is half open and handling another request'
     @open_error = customize[:open_error] || MinimalistCircuitBreaker::OpenCircuitError
@@ -127,7 +127,7 @@ class MinimalistCircuitBreaker::CircuitBreaker
   def update_state(status)
     @state_mutex.synchronize do
       if (!status.nil? && status.to_i < 400) || @ignored_codes.include?(status.to_i)
-        set_state(state: :closed)
+        set_state(state: :closed) if Time.now - check_last_timeout >= @timeout
         register_call
       else
         register_call(success: false)
